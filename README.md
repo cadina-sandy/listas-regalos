@@ -33,6 +33,7 @@ Acceso con correo y contraseña o código de un solo uso. Verificación de corre
 
 - `npm test`: modelo y validación del servidor.
 - `npm run test:integration`: pruebas reales sobre la rama de desarrollo; crea datos temporales y los elimina. Comprueba propiedad, acceso compartido, concurrencia, cancelación, edición, revocación y borrado.
+- `npm run test:http`: con el servidor local abierto y verificación de email desactivada únicamente en la rama de desarrollo, comprueba alta/acceso/salida, sesión revocada, autorizaciones HTTP, reservas y protección de origen con cuentas temporales.
 - `npm run check`
 - `npm run build`
 

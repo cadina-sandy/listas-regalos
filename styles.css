@@ -43,7 +43,10 @@ p { color: var(--muted); }
 .hero h1 em { display: inline-block; position: relative; font-style: normal; color: var(--teal); isolation: isolate; }
 .hero h1 em::after { content: ''; position: absolute; z-index: -1; height: .2em; background: var(--mustard); left: 0; right: -6px; bottom: .02em; transform: rotate(-2deg); }
 .hero p { max-width: 450px; font-size: 18px; }
-.hero .btn + p { margin-top: 16px; }
+.hero-create-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: fit-content; max-width: 100%; }
+.hero-create-actions + p { margin-top: 16px; }
+.hero-create-actions .secret-friend { background: var(--coral); color: var(--ink); }
+@media (hover:hover) { .hero-create-actions .secret-friend:hover { background: #f2a28f; } }
 .eyebrow { text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
 .hero .eyebrow::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--coral); border: 2px solid var(--ink); border-radius: 50%; }
 .btn, button.primary { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 20px; border-radius: 9px; border: 2px solid var(--ink); background: var(--surface); text-decoration: none; font-weight: 750; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s; }
@@ -166,6 +169,7 @@ button:disabled { opacity: .6; cursor: wait; }
   .hero h1 { font-size: 3.4rem; }
   .hero p { font-size: 16px; }
   .hero .btn { width: 100%; }
+  .hero-create-actions { width: 100%; }
   dialog { padding: 20px; }
   .form-buttons > .primary { width: 100%; }
 }

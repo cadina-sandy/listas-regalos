@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Flujo de trabajo acordado con Sandy
+
+Los cambios nuevos se prueban internamente antes de pasar a producción. Trabajar en una rama local de pruebas (actualmente `pruebas/amigo-secreto`). No publicar, promover despliegues ni hacer push a `main` sin una petición explícita de Sandy para esa publicación. La autorización de publicaciones anteriores no se extiende a nuevos cambios. Un push a `main` despliega automáticamente en Vercel y GitHub Pages. Conservar los avances de amigo secreto en local hasta que Sandy los apruebe para producción.

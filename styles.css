@@ -43,10 +43,7 @@ p { color: var(--muted); }
 .hero h1 em { display: inline-block; position: relative; font-style: normal; color: var(--teal); isolation: isolate; }
 .hero h1 em::after { content: ''; position: absolute; z-index: -1; height: .2em; background: var(--mustard); left: 0; right: -6px; bottom: .02em; transform: rotate(-2deg); }
 .hero p { max-width: 450px; font-size: 18px; }
-.hero-create-actions { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: fit-content; max-width: 100%; }
-.hero-create-actions + p { margin-top: 16px; }
-.hero-create-actions .secret-friend { background: var(--coral); color: var(--ink); }
-@media (hover:hover) { .hero-create-actions .secret-friend:hover { background: #f2a28f; } }
+.hero .btn + p { margin-top: 16px; }
 .eyebrow { text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
 .hero .eyebrow::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--coral); border: 2px solid var(--ink); border-radius: 50%; }
 .btn, button.primary { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 20px; border-radius: 9px; border: 2px solid var(--ink); background: var(--surface); text-decoration: none; font-weight: 750; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s; }
@@ -169,7 +166,6 @@ button:disabled { opacity: .6; cursor: wait; }
   .hero h1 { font-size: 3.4rem; }
   .hero p { font-size: 16px; }
   .hero .btn { width: 100%; }
-  .hero-create-actions { width: 100%; }
   dialog { padding: 20px; }
   .form-buttons > .primary { width: 100%; }
 }
@@ -250,21 +246,3 @@ footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:c
 #sync-status{display:block;font-size:.9rem;margin-top:6px}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
 @media(max-width:520px){.header{gap:12px;align-items:flex-start}#account{gap:8px}.account-name{max-width:90px}.header .brand span{max-width:160px}.auth-panel{margin:18px auto}}
-
-/* Memphis illustration for the secret-friend cover. */
-.sample-secret {
-  background-color: #dcd3ef;
-  background-image: radial-gradient(circle at 93% 14%, var(--coral) 0 23%, transparent 23.3%), radial-gradient(circle at 8% 90%, var(--mustard) 0 25%, transparent 25.3%), repeating-linear-gradient(135deg, transparent 0 36px, #2a27231a 36px 39px, transparent 39px 75px);
-  border-radius: 22% 40% 18px 18px;
-}
-.sample-secret::after { content: '¿Quién será?'; background: var(--mustard); transform: rotate(8deg); }
-.sample-secret .panel { position: relative; transform: rotate(3deg); background: #fff7ed; border-radius: 24px 24px 9px 24px; box-shadow: 7px 7px 0 var(--teal); }
-.sample-secret .eyebrow { padding-right: 70px; color: #70456e; }
-.sample-secret h2 { max-width: 280px; padding-top: 10px; }
-.secret-envelope { position: absolute; top: -26px; right: 16px; width: 78px; padding: 8px; color: var(--ink); background: var(--coral); border: 2px solid var(--ink); border-radius: 10px; transform: rotate(-12deg); box-shadow: 3px 3px 0 var(--ink); }
-.secret-envelope svg { display: block; width: 100%; }
-.sample-secret .sample-row .symbol { background: #dcd3ef; border-radius: 12px; }
-.sample-secret .sample-row:nth-last-child(2) .symbol { background: var(--mustard); border-radius: 50%; }
-.sample-secret .sample-row:last-child .symbol { background: var(--coral); border-radius: 50% 50% 12px 12px; }
-.hero-mode-caption a { text-underline-offset: 3px; }
-.hero-create-actions .btn[aria-current="page"] { outline: 2px solid var(--ink); outline-offset: 4px; }

@@ -1,43 +1,45 @@
 # Lista de deseo
 
-Aplicación mobile-first de listas de deseos para cumpleaños, con estilo Memphis. Prototipo local sin dependencias ni despliegue.
+Aplicación mobile-first de cumpleaños con diseño Memphis. Next.js, Neon Postgres y Neon Managed Auth. Cuenta privada, regalos con fotos, invitaciones opcionales, enlaces revocables y reservas compartidas.
 
-## Abrir
+## Desarrollo
 
-Desde esta carpeta, ejecutar `npm start` y abrir http://127.0.0.1:5173.
-Requiere Python 3 para servir archivos y Node.js para las verificaciones. No requiere instalación de paquetes.
+1. `npm ci`
+2. Copiar `.env.example` a `.env.local` y completar **solo con las credenciales de una rama de desarrollo**. No subir secretos a Git.
+3. `npm run db:migrate`
+4. `npm run dev` y abrir `http://localhost:3000`.
 
-## Flujo
+Las variables `DATABASE_URL` y `DATABASE_URL_UNPOOLED` son de la misma rama; usar conexión directa para migraciones. `NEON_AUTH_BASE_URL` debe corresponder a esa rama. `NEON_AUTH_COOKIE_SECRET` debe ser aleatorio, de al menos 32 caracteres. `APP_ORIGIN` es el origen exacto permitido para escrituras; en Vercel puede omitirse para usar el origen de la petición. Añadir los dominios usados a los orígenes permitidos de Neon Auth.
 
-- Landing, recuperación de cumpleaños guardados y papelera con confirmación para eliminar listas locales.
-- Personalización de portada con 12 paletas y 5 temas originales; se guardan y viajan en el enlace de invitado.
-- Creación y edición: nombre, edad opcional, próxima fecha, solo lista o invitación con hora/lugar obligatorios, foto opcional y vista previa.
-- Regalos: crear, editar, eliminar con confirmación, enlace opcional, tienda, foto manual, favorito y nota.
-- Vista de invitado, copiar enlace y compartir con el sistema cuando está disponible.
-- Simulación de reservar/cancelar regalos; identidad de invitado por sesión de pestaña.
+## Privacidad y reservas
 
-## Límites de la demo
+- Toda lectura y escritura privada comprueba la sesión con Neon y el dueño de la lista en el servidor. La sesión se vuelve a validar sin usar su caché para que cerrar/revocar sesiones tenga efecto inmediato.
+- Las listas son privadas al crearlas. Compartir requiere activar un token aleatorio de 256 bits. El enlace da acceso de lectura a quien lo reciba, incluidos nombre, fecha, fotos y lugar de la invitación. No es una lista restringida por email.
+- Los invitados necesitan cuenta para reservar. Solo quien reservó puede cancelar. Una clave única y transacciones con bloqueo de la lista evitan reservas simultáneas duplicadas, incluso durante edición/eliminación de regalos.
+- Las reservas se actualizan en la vista de invitado cada 15 segundos y al recuperar el foco. Una reserva siempre vuelve a comprobar la disponibilidad en el servidor.
+- Las ediciones usan versiones para evitar sobrescribir cambios desde otra pestaña. Un conflicto conserva el formulario y avisa al usuario.
+- Borrar una lista elimina sus regalos y reservas. Desactivar el enlace revoca el acceso; al reactivarlo se genera otro token. No puede retirar copias o capturas hechas anteriormente.
+- Datos en un esquema privado `wishlist`, sin permisos públicos y con RLS activado. Solo el servidor usa la credencial de propietario; nunca el navegador. No se usa la Data API.
+- Las fotos se reducen a JPEG y se guardan con la lista. Límite: 250 KB por imagen, 3 MB por lista, 100 regalos y 20 listas por cuenta. Adecuado para esta primera versión; para mucho volumen conviene almacenamiento privado de objetos.
+- Cookies de sesión, consultas parametrizadas, validación de payload/fotos/enlaces, control de origen en escrituras y respuestas privadas sin caché.
 
-No hay backend, cuentas, autenticación ni reservas reales multiusuario. Cumpleaños y fotos se guardan en localStorage, con los límites del navegador; borrar sus datos elimina las listas. Las fotos se comprimen a JPEG de hasta 900 px para reducir uso de espacio.
+## Autenticación
 
-El enlace contiene una copia de los datos de texto en su fragmento, sin fotos. Cualquier persona con el enlace puede leerlos; no incluir datos sensibles. La codificación no es cifrado. Los cambios posteriores requieren un nuevo enlace. Las reservas se guardan por lista únicamente en el navegador actual; distintos dispositivos pueden reservar el mismo regalo. El control local de reservas tampoco proporciona transacciones atómicas ni garantías entre pestañas.
+Acceso con correo y contraseña o código de un solo uso. Verificación de correo y recuperación con código. La configuración de producción exige email verificado y revoca sesiones al restablecer contraseña.
 
-Un enlace localhost solo abre en el computador que sirve la web. Para compartir fuera de ese equipo se requiere hosting; esta versión no se publicó. Listas grandes generan enlaces largos que algunos servicios podrían truncar. No se extraen fotos ni datos de tiendas automáticamente.
+**Por decisión de Sandy se usa temporalmente el remitente compartido de pruebas de Neon (`auth@mail.myneon.app`).** Para abrir el servicio a gran escala debe configurarse SMTP propio. No se ha configurado Gmail personal como remitente ni solicitado su contraseña.
 
-Para una versión real se necesita backend con permisos distintos para propietario/invitados, imágenes en almacenamiento de archivos, identificadores de enlace opacos y reserva atómica en base de datos.
+## Verificación
 
-## Estilos y verificaciones
+- `npm test`: modelo y validación del servidor.
+- `npm run test:integration`: pruebas reales sobre la rama de desarrollo; crea datos temporales y los elimina. Comprueba propiedad, acceso compartido, concurrencia, cancelación, edición, revocación y borrado.
+- `npm run check`
+- `npm run build`
 
-Todos los estilos están centralizados en `styles.css`; la paleta y medidas principales usan variables al inicio. La lógica independiente está en `model.js`, la interfaz en `app.js`.
+Nunca ejecutar las pruebas de integración con datos o credenciales de producción. Las migraciones son idempotentes y no borran datos.
 
-`npm run check` verifica la sintaxis. `npm test` prueba validaciones, enlaces seguros, copia compartida con Unicode, omisión de fotos, conservación de paletas y temas, y conflictos de reserva local.
+## Publicación y versión anterior
 
-La referencia visual se estudió mediante las diez capturas de la conversación original. No se reutilizó marca ni material gráfico. La URL de referencia no pudo abrirse desde la herramienta de consulta web.
+Vercel sirve la nueva aplicación. GitHub Pages solo puede servir la página de transición (`index.html`) y exportar las listas locales antiguas. Las listas de la demo no se transfieren automáticamente entre dominios: descargar el JSON desde Pages e importarlo en la cuenta nueva. Las reservas de la demo no se importan. Los enlaces viejos contenían copias y no se convierten en enlaces seguros automáticamente.
 
-## Comprobación manual realizada
-
-Se verificó en navegador: landing, creación con invitación y campos condicionales, regalo con enlace/favorito/nota, edición del regalo, persistencia tras recargar, apertura del enlace de invitado, reserva y cancelación demo, cambio de paletas y temas, y confirmación/cancelación del borrado de listas. Se comprobó ausencia de desbordamiento horizontal a 390 px.
-
-El borrado de listas se verificó además con datos simulados, incluyendo conservación de otras listas y fallo del almacenamiento. La carga de fotos y la eliminación de regalos no se probaron manualmente.
-
-Los cumpleaños creados al probar la aplicación se guardan solo en el navegador, no forman parte del repositorio.
+Los estilos están centralizados en `styles.css`; los motivos SVG y nombres de temas y paletas se conservan. Crédito: *hecho por Sandy Cadín Azócar*.

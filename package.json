@@ -1,1 +1,23 @@
-{"name":"lista-de-deseo","version":"0.1.0","private":true,"type":"module","scripts":{"start":"python3 -m http.server 5173 --bind 127.0.0.1","test":"node --test","check":"node --check app.js && node --check model.js"}}
+{
+  "name": "lista-de-deseo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:integration": "node --env-file=.env.local --test tests/integration.mjs",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "check": "node --check app.js && node --check model.js && node --check lib/repository.js",
+    "vercel-build": "node scripts/migrate.mjs && next build"
+  },
+  "dependencies": {
+    "@neon/auth": "^0.8.2",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

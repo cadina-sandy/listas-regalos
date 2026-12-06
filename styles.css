@@ -237,3 +237,12 @@ button:disabled { opacity: .6; cursor: wait; }
 .palette-cafe .palette-swatch,
 .palette-piscina .palette-swatch,
 .palette-limon .palette-swatch { background: conic-gradient(from 45deg,var(--cover-bg) 0 50%,var(--cover-detail) 50% 75%,var(--cover-accent) 75%); }
+/* Shared accounts and private lists */
+#account{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.account-name{font-size:.9rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-panel{max-width:560px;margin:32px auto}.auth-panel h1{font-size:clamp(2rem,6vw,3.2rem)}
+.import-panel{margin-top:30px}.import-panel input[type=file]{margin-top:10px;max-width:100%}
+footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}footer a{font-size:.85rem}
+#sync-status{display:block;font-size:.9rem;margin-top:6px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+@media(max-width:520px){.header{gap:12px;align-items:flex-start}#account{gap:8px}.account-name{max-width:90px}.header .brand span{max-width:160px}.auth-panel{margin:18px auto}}

@@ -267,4 +267,4 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important;box-shad
 .sample-secret .sample-row:nth-last-child(2) .symbol { background: var(--mustard); border-radius: 50%; }
 .sample-secret .sample-row:last-child .symbol { background: var(--coral); border-radius: 50% 50% 12px 12px; }
 .hero-mode-caption a { text-underline-offset: 3px; }
-.hero-create-actions .secret-friend[aria-current="page"] { outline: 2px solid var(--ink); outline-offset: 4px; }
+.hero-create-actions .btn[aria-current="page"] { outline: 2px solid var(--ink); outline-offset: 4px; }

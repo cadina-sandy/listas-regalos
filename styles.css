@@ -133,7 +133,7 @@ dialog::backdrop { background: #172c30b0; backdrop-filter: blur(3px); }
 .close { border: 2px solid var(--ink); background: var(--coral); border-radius: 50%; width: 44px; height: 44px; flex-shrink: 0; font-size: 24px; color: var(--ink); }
 #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; border: 2px solid var(--surface); border-radius: 12px; padding: 12px 20px; max-width: 90%; display: none; z-index: 5; }
 footer { text-align: center; color: var(--surface); background: var(--teal); border-top: 2px solid var(--ink); font-size: 14px; padding: 28px; }
-footer button { display: block; margin: auto; color: var(--surface)!important; }
+.footer-credit { display: block; margin-top: 6px; font-style: italic; }
 .saved { margin-top: 32px; }
 .saved-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); margin-bottom: 12px; }
 .saved-row a { display: block; flex: 1; min-width: 0; padding: 10px 0; font-weight: 650; overflow-wrap: anywhere; }
